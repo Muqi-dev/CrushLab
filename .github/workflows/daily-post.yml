@@ -1,0 +1,10 @@
+name: CrushLab Daily Post
+on:
+  schedule: [{cron: "0 1 * * *"}, {cron: "0 17 * * *"}]
+  workflow_dispatch:
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/post_next.py
