@@ -1,0 +1,17 @@
+name: CrushLab Weekly Generate
+on:
+  schedule: [{cron: "0 20 * * 0"}]
+  workflow_dispatch:
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger Kaggle Wan batch (free GPU)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          if [ -z "$KAGGLE_KEY" ]; then echo "Kaggle secret not added yet - skipping"; exit 0; fi
+          pip install -q kaggle
+          kaggle kernels push -p kaggle/
